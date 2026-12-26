@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehmet'in 5. Sınıf Matematik Hazırlık Sitesi | Sayılar ve Nicelikler (1)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3fa;
+      --text: #162436;
+      --text-muted: #51637a;
+      --border: #d5dfec;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #e6efff;
+      --teal: #0f766e;
+      --teal-soft: #e6f6f4;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --purple: #6d28d9;
+      --purple-soft: #f2ecfe;
+      --success: #15803d;
+      --success-soft: #e7f7ed;
+      --danger: #b91c1c;
+      --danger-soft: #fee8e8;
+      --shadow: 0 8px 24px rgba(22, 36, 54, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1724;
+      --surface: #172234;
+      --surface-alt: #1f2e45;
+      --text: #e8eef7;
+      --text-muted: #9db0c7;
+      --border: #2c3e58;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: #1a2f4d;
+      --teal: #2dd4bf;
+      --teal-soft: #123638;
+      --amber: #fbbf24;
+      --amber-soft: #3a2b12;
+      --purple: #c084fc;
+      --purple-soft: #2e1f44;
+      --success: #4ade80;
+      --success-soft: #133121;
+      --danger: #f87171;
+      --danger-soft: #3c1b1d;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Üst Başlık */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #fff;
+      padding: 26px 0 22px;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    .hero-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.38rem, 2.8vw, 2rem);
+      line-height: 1.24;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .hero-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* Navigasyon */
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 12px rgba(22, 36, 54, 0.04);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .mini-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--primary));
+      transition: width 0.3s ease;
+    }
+
+    /* Genel Kart ve Bölüm Düzeni */
+    main { padding: 24px 0 48px; }
+
+    .section-view { display: none; animation: fadeIn 0.22s ease; }
+    .section-view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.28rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .muted { color: var(--text-muted); }
+
+    .section-header {
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 1.48rem;
+      font-weight: 800;
+    }
+
+    /* Düğmeler */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover { filter: brightness(0.96); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .btn-amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .btn-success { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .btn-danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* Etiketler */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .b-blue { background: var(--primary-soft); color: var(--primary); }
+    .b-teal { background: var(--teal-soft); color: var(--teal); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-purple { background: var(--purple-soft); color: var(--purple); }
+    .b-green { background: var(--success-soft); color: var(--success); }
+    .b-red { background: var(--danger-soft); color: var(--danger); }
+
+    /* Dashboard */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-card.teal { border-top-color: var(--teal); }
+    .quick-card.amber { border-top-color: #d97706; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pillar {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      font-size: 0.9rem;
+    }
+
+    .pillar strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+    /* Konu Anlatımı ve Etkileşimli Laboratuvar */
+    .lab-card {
+      border: 2px solid var(--teal);
+      background: var(--surface);
+    }
+
+    .lab-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 12px 0 16px;
+    }
+
+    .lab-input {
+      font-size: 1.12rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      width: 240px;
+      letter-spacing: 0.04em;
+    }
+
+    .lab-input:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .place-table-wrap { overflow-x: auto; margin-top: 12px; }
+
+    .place-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .place-table th, .place-table td {
+      border: 1px solid var(--border);
+      padding: 8px 6px;
+    }
+
+    .grp-milyon { background: var(--purple-soft); color: var(--purple); font-weight: 800; }
+    .grp-bin { background: var(--primary-soft); color: var(--primary); font-weight: 800; }
+    .grp-bir { background: var(--teal-soft); color: var(--teal); font-weight: 800; }
+    .digit-cell { font-size: 1.35rem; font-weight: 800; background: var(--surface); }
+    .val-cell { font-size: 0.78rem; color: var(--text-muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+
+    .lab-summary {
+      margin-top: 14px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      border-left: 4px solid var(--teal);
+      font-size: 0.94rem;
+    }
+
+    .lesson-card {
+      border-left: 5px solid var(--primary);
+    }
+
+    .lesson-card.done {
+      border-left-color: var(--success);
+    }
+
+    .lesson-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lesson-body p { margin-bottom: 10px; font-size: 0.96rem; }
+    .lesson-body ul { margin: 8px 0 12px 20px; }
+    .lesson-body li { margin-bottom: 6px; font-size: 0.95rem; }
+
+    .callout {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin: 12px 0;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+    }
+
+    .callout-tip {
+      background: var(--primary-soft);
+      border-color: rgba(29, 78, 216, 0.25);
+    }
+
+    .callout-warn {
+      background: var(--amber-soft);
+      border-color: rgba(180, 83, 9, 0.3);
+    }
+
+    .callout-ok {
+      background: var(--success-soft);
+      border-color: rgba(21, 128, 61, 0.3);
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .mini-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .mini-box strong { display: block; margin-bottom: 4px; color: var(--primary); }
+
+    .formula {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: var(--surface-alt);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9em;
+    }
+
+    /* Klasik Sorular */
+    .classic-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .classic-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .question-text {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .work-area {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .work-area:focus { outline: none; border-color: var(--primary); }
+
+    .classic-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .reveal-box {
+      display: none;
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      border: 1px solid var(--border);
+    }
+
+    .reveal-box.open { display: block; }
+    .hint-box { background: var(--amber-soft); border-color: rgba(180, 83, 9, 0.35); }
+    .sol-box { background: var(--teal-soft); border-color: rgba(15, 118, 110, 0.35); }
+    .rubric-line {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .self-grade {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .grade-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .grade-btn.selected-full { background: var(--success); border-color: var(--success); color: #fff; }
+    .grade-btn.selected-half { background: #d97706; border-color: #d97706; color: #fff; }
+    .grade-btn.selected-zero { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    /* Test Bölümü */
+    .test-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(180, 83, 9, 0.35);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.95rem;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .filter-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .bubble-grid {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .q-bubble {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .q-bubble.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .q-bubble.correct { background: var(--success); border-color: var(--success); color: #fff; }
+    .q-bubble.wrong { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .options-list {
+      display: grid;
+      gap: 9px;
+      margin: 12px 0;
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+
+    .opt-btn.is-correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+    .opt-btn.is-correct .opt-letter { background: var(--success); color: #fff; }
+
+    .opt-btn.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .opt-btn.is-wrong .opt-letter { background: var(--danger); color: #fff; }
+
+    .opt-btn:disabled { cursor: default; opacity: 0.96; }
+
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      margin-top: 8px;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--success-soft); border: 1px solid rgba(21,128,61,0.35); }
+    .feedback-box.no { background: var(--danger-soft); border: 1px solid rgba(185,28,28,0.35); }
+
+    .code-align {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: inline-block;
+      margin: 8px 0;
+      line-height: 1.45;
+      font-size: 1rem;
+      font-weight: 700;
+      white-space: pre;
+    }
+
+    .topic-bar-row {
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+    .topic-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .topic-bar-bg {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .topic-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 30px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 20px 0 18px; }
+      .card { padding: 15px; }
+      .lab-input { width: 100%; }
+      .tab-btn { padding: 8px 10px; font-size: 0.84rem; }
+    }
+
+    @media print {
+      .nav-wrap, .hero-actions, .btn, .self-grade, .test-toolbar, .filter-row, .bubble-grid, .work-area, footer {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; }
+      .hero { background: none !important; color: #000 !important; border-bottom: 2px solid #000; padding: 10px 0; }
+      .hero p, .hero-badge { color: #000 !important; border-color: #000 !important; }
+      .card { box-shadow: none !important; border: 1px solid #888 !important; break-inside: avoid; }
+      .section-view.active { display: block !important; }
+      .reveal-box.open { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="hero-badge">Türkiye Yüzyılı Maarif Modeli • 5. Sınıf Matematik</span>
+        <h1>Mehmet'in Sınav Hazırlık Atölyesi</h1>
+        <p><strong>Sayılar ve Nicelikler (1)</strong> temasına yönelik günlük hayat problemleri merkezli konu anlatımı, 10 açık uçlu klasik soru ve 20 test sorusu.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="hero-btn" id="themeToggle" type="button" title="Tema Değiştir">🌙 Koyu Tema</button>
+        <button class="hero-btn" onclick="window.print()" type="button">🖨️ Yazdır / PDF</button>
+        <button class="hero-btn" id="resetAllBtn" type="button">↺ Sıfırla</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap" aria-label="Ana menü">
+    <div class="container nav-bar">
+      <div class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-target="dashboard" type="button" role="tab">Ana Panel</button>
+        <button class="tab-btn" data-target="konu" type="button" role="tab">Konu Anlatımı</button>
+        <button class="tab-btn" data-target="klasik" type="button" role="tab">10 Klasik Soru</button>
+        <button class="tab-btn" data-target="test" type="button" role="tab">20 Test Sorusu</button>
+      </div>
+      <div class="mini-progress">
+        <span id="navProgressLabel">Hazırlık: %0</span>
+        <div class="progress-track"><div class="progress-fill" id="navProgressFill"></div></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ===================== ANA PANEL ===================== -->
+    <section id="dashboard" class="section-view active">
+      <div class="card" style="background: var(--primary-soft); border-color: rgba(29,78,216,0.25);">
+        <h2 style="color: var(--primary);">Hoş geldin Mehmet!</h2>
+        <p id="welcomeMsg">Bu sayfa, <strong>Sayılar ve Nicelikler (1)</strong> sınavına sistemli hazırlanman için hazırlandı. Önce kısa konu anlatımını inceleyebilir, ardından gerçek hayat senaryolarıyla kurulmuş 10 klasik soruyu kâğıt-kalemle çözüp puanlayabilir ve 20 soruluk testle kendini deneyebilirsin. Tüm ilerlemen bu tarayıcıda otomatik olarak kaydedilir.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Konu Anlatımı</div>
+          <div class="stat-value" id="statLessons">0 / 5</div>
+          <div class="stat-sub">Tamamlanan bölüm sayısı</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Klasik Sınav Öz Puanı</div>
+          <div class="stat-value" id="statClassic">0 / 100</div>
+          <div class="stat-sub" id="statClassicSub">Henüz puanlanan soru yok</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Test Başarısı</div>
+          <div class="stat-value" id="statTest">0 / 20</div>
+          <div class="stat-sub" id="statTestSub">0 yanlış • 20 boş</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Genel Hazırlık</div>
+          <div class="stat-value" id="statOverall">%0</div>
+          <div class="stat-sub">Konu + Klasik + Test ortalaması</div>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="quick-card teal">
+          <div>
+            <span class="badge b-teal">1. Adım</span>
+            <h3 style="margin-top: 8px;">Sınava Yönelik Konu Anlatımı</h3>
+            <p class="muted" style="font-size: 0.92rem;">Bölük ve basamak laboratuvarı, yuvarlama kuralları, zihinden işlem stratejileri, kalanlı bölmede 3 altın durum ve günlük hayat problem planı.</p>
+          </div>
+          <button class="btn btn-teal" data-goto="konu" type="button">Konu Anlatımına Başla →</button>
+        </div>
+
+        <div class="quick-card">
+          <div>
+            <span class="badge b-blue">2. Adım • 100 Puanlık Sınav</span>
+            <h3 style="margin-top: 8px;">10 Açık Uçlu Klasik Soru</h3>
+            <p class="muted" style="font-size: 0.92rem;">Geri dönüşüm, kütüphane, alışveriş bütçesi, servis planlaması, zeytin hasadı ve okul kermesi gibi gerçek hayat problemleri. İpucu ve adım adım çözüm anahtarıyla.</p>
+          </div>
+          <button class="btn btn-primary" data-goto="klasik" type="button">Klasik Soruları Çöz →</button>
+        </div>
+
+        <div class="quick-card amber">
+          <div>
+            <span class="badge b-amber">3. Adım • Çalışma & Sınav Modu</span>
+            <h3 style="margin-top: 8px;">20 Çoktan Seçmeli Test</h3>
+            <p class="muted" style="font-size: 0.92rem;">İster anında açıklamalı çalışma modunda ister 40 dakikalık süreli sınav modunda çözerek konu bazlı güçlü ve geliştirilmesi gereken alanlarını gör.</p>
+          </div>
+          <button class="btn btn-amber" data-goto="test" type="button">Teste Geç →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Maarif Modeli Sınavında Başarı Getiren 4 Beceri</h3>
+        <div class="pillars-grid">
+          <div class="pillar">
+            <strong>1. Gerçek Yaşam Bağlamı</strong>
+            Sadece işlem yapma; bulduğun sayının ne anlama geldiğini (koli, otobüs, TL, litre, öğrenci) mutlaka yorumla.
+          </div>
+          <div class="pillar">
+            <strong>2. Tahmin ve Muhakeme</strong>
+            İşleme başlamadan önce sayıları en yakın yüzlüğe veya binliğe yuvarla; bulduğun sonuç tahminine yakın mı kontrol et.
+          </div>
+          <div class="pillar">
+            <strong>3. Bölmede Kalan Yorumu</strong>
+            Kalan sıfır değilse soruyu tekrar oku: Kalanı <em>atacak mısın</em>, <em>+1 araç/kutu mu ekleyeceksin</em>, yoksa <em>kalanın kendisi mi</em> soruluyor?
+          </div>
+          <div class="pillar">
+            <strong>4. Ters İşlemle Kontrol</strong>
+            Çıkarmayı toplamayla, bölmeyi <span class="formula">Bölen × Bölüm + Kalan</span> formülüyle geri kontrol ederek dikkatsizlik hatalarını sıfırla.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KONU ANLATIMI ===================== -->
+    <section id="konu" class="section-view">
+      <div class="section-header">
+        <div>
+          <h2>Sınava Yönelik Konu Anlatımı</h2>
+          <p class="muted">MEB 5. Sınıf Matematik • Sayılar ve Nicelikler (1) teması özet rehberi</p>
+        </div>
+        <span class="badge b-teal" id="lessonBadge">0 / 5 Bölüm Tamamlandı</span>
+      </div>
+
+      <!-- Etkileşimli Laboratuvar -->
+      <div class="card lab-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div>
+            <span class="badge b-teal">Etkileşimli Araç</span>
+            <h3 style="margin-top:6px;">Bölük, Basamak Değeri ve Okunuş Laboratuvarı</h3>
+            <p class="muted" style="font-size:0.9rem;">En fazla 9 basamaklı bir doğal sayı yaz; bölüklerini, basamak değerlerini ve Türkçe okunuşunu anında incele.</p>
+          </div>
+        </div>
+
+        <div class="lab-controls">
+          <input type="text" id="labInput" class="lab-input" inputmode="numeric" maxlength="11" value="24085607" aria-label="Sayı girin" placeholder="Örn: 24085607" />
+          <button class="btn btn-sm" type="button" data-sample="74030605">74 030 605</button>
+          <button class="btn btn-sm" type="button" data-sample="3450809">3 450 809</button>
+          <button class="btn btn-sm" type="button" data-sample="640703">640 703</button>
+          <button class="btn btn-teal btn-sm" type="button" id="labRandomBtn">🎲 Rastgele Sayı</button>
+        </div>
+
+        <div class="place-table-wrap">
+          <table class="place-table" id="placeTable" aria-label="Bölük ve basamak tablosu"></table>
+        </div>
+
+        <div class="lab-summary">
+          <div><strong>Okunuşu:</strong> <span id="labWords">—</span></div>
+          <div style="margin-top:6px;"><strong>Çözümlemesi:</strong> <span id="labExpanded" class="formula" style="display:inline-block; margin-top:3px; word-break:break-word;">—</span></div>
+        </div>
+      </div>
+
+      <!-- Bölüm 1 -->
+      <article class="card lesson-card" data-lesson="0">
+        <div class="lesson-top">
+          <div>
+            <span class="badge b-purple">Bölüm 1</span>
+            <h3 style="display:inline-block; margin-left:6px;">Çok Basamaklı Doğal Sayılar (Bölükler ve Basamaklar)</h3>
+          </div>
+          <button class="btn btn-sm lesson-toggle" data-lesson-btn="0" type="button">Okudum, Anladım ✓</button>
+        </div>
+        <div class="lesson-body">
+          <p>Doğal sayılar sağdan sola doğru <strong>üçerli gruplara</strong> ayrılır. Her üçlü gruba <strong>bölük</strong> denir:</p>
+          <ul>
+            <li><strong>Birler bölüğü:</strong> Birler, Onlar, Yüzler basamağı</li>
+            <li><strong>Binler bölüğü:</strong> Binler, On binler, Yüz binler basamağı</li>
+            <li><strong>Milyonlar bölüğü:</strong> Milyonlar, On milyonlar, Yüz milyonlar basamağı</li>
+          </ul>
+          <p><strong>Okuma ve yazma kuralı:</strong> Sayı soldan sağa bölük bölük okunur. Her bölükteki sayı okunur ve sonuna bölük adı söylenir; ancak <strong>birler bölüğünün adı söylenmez</strong>.</p>
+          <div class="callout callout-tip">
+            <strong>Örnek:</strong> <span class="formula">24 085 607</span> → <em>"Yirmi dört milyon seksen beş bin altı yüz yedi"</em>. Binler bölüğündeki <span class="formula">0</span> rakamı okunmaz ama <strong>yazılırken mutlaka yerine konur!</strong>
+          </div>
+          <div class="callout callout-warn">
+            <strong>Sınav Tuzağı:</strong> <em>Sayı değeri</em> rakamın kendi değeridir (<span class="formula">8</span>'in sayı değeri <span class="formula">8</span>). <em>Basamak değeri</em> ise rakamın bulunduğu basamakla çarpılmış hâlidir (<span class="formula">8</span> on binler basamağındaysa <span class="formula">80 000</span>). Ayrıca <strong>0 rakamının</strong> hangi basamakta olursa olsun hem sayı değeri hem basamak değeri <strong>0</strong>'dır!
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 2 -->
+      <article class="card lesson-card" data-lesson="1">
+        <div class="lesson-top">
+          <div>
+            <span class="badge b-blue">Bölüm 2</span>
+            <h3 style="display:inline-block; margin-left:6px;">Karşılaştırma, Sıralama, Çözümleme ve Yuvarlama</h3>
+          </div>
+          <button class="btn btn-sm lesson-toggle" data-lesson-btn="1" type="button">Okudum, Anladım ✓</button>
+        </div>
+        <div class="lesson-body">
+          <ul>
+            <li><strong>Karşılaştırma ve Sıralama:</strong> Önce <strong>basamak sayısına</strong> bak; basamak sayısı fazla olan her zaman büyüktür. Basamak sayıları eşitse <strong>en soldaki</strong> basamaktan başlayarak sırayla sağa doğru karşılaştır (<span class="formula">&gt;</span> büyüktür, <span class="formula">&lt;</span> küçüktür).</li>
+            <li><strong>Kartlarla en küçük sayıyı yazma:</strong> En küçük rakamları sola koy. <strong>Dikkat:</strong> İlk basamağa (en sola) asla <span class="formula">0</span> yazılmaz! <span class="formula">0</span>'ları ikinci ve sonraki basamaklara koy.</li>
+            <li><strong>Çözümleme:</strong> Sayıyı basamak değerlerinin toplamı olarak yazmaktır. Örn: <span class="formula">640 703 = 600 000 + 40 000 + 700 + 3</span>.</li>
+            <li><strong>Yuvarlama ve Tahmin:</strong>
+              <ul>
+                <li><strong>En yakın yüzlüğe</strong> yuvarlarken <em>onlar</em> basamağına bak. 5, 6, 7, 8, 9 ise yukarı; 0, 1, 2, 3, 4 ise kendi yüzlüğüne yuvarla.</li>
+                <li><strong>En yakın binliğe</strong> yuvarlarken <em>yüzler</em> basamağına bak. Örn: En yakın binliğe yuvarlandığında <span class="formula">5 000</span> olan <strong>en küçük</strong> sayı <span class="formula">4 500</span>, <strong>en büyük</strong> sayı <span class="formula">5 499</span>'dur.</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="callout callout-tip">
+            <strong>Tahmin Stratejisi:</strong> Gerçek işlem yapmadan önce sayıları uygun basamağa yuvarlayıp sonucu yaklaşık bulmak, sınavda işlem hatası yaptığını anında fark etmeni sağlar!
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 3 -->
+      <article class="card lesson-card" data-lesson="2">
+        <div class="lesson-top">
+          <div>
+            <span class="badge b-amber">Bölüm 3</span>
+            <h3 style="display:inline-block; margin-left:6px;">Toplama ve Çıkarma (Zihinden Strateji & Verilmeyeni Bulma)</h3>
+          </div>
+          <button class="btn btn-sm lesson-toggle" data-lesson-btn="2" type="button">Okudum, Anladım ✓</button>
+        </div>
+        <div class="lesson-body">
+          <div class="three-col">
+            <div class="mini-box">
+              <strong>Toplama İlişkisi</strong>
+              Toplanan + Toplanan = Toplam<br/>
+              Verilmeyen toplanan:<br/>
+              <span class="formula">Toplam − Verilen Toplanan</span>
+            </div>
+            <div class="mini-box">
+              <strong>Çıkarma İlişkisi</strong>
+              Eksilen − Çıkan = Fark<br/>
+              <span class="formula">Eksilen = Çıkan + Fark</span><br/>
+              <span class="formula">Çıkan = Eksilen − Fark</span>
+            </div>
+            <div class="mini-box">
+              <strong>Altın Sınav Özelliği</strong>
+              Eksilen + Çıkan + Fark =<br/>
+              <span class="formula">2 × Eksilen</span><br/>
+              Üçlü toplamı 2'ye bölersen direkt eksileni bulursun!
+            </div>
+          </div>
+          <p><strong>Zihinden İşlem İpucu (Telafi Yöntemi):</strong> <span class="formula">1 399 + 460</span> işlemini yaparken <span class="formula">1 399</span>'a <span class="formula">+1</span> ekleyip <span class="formula">1 400</span> yap. <span class="formula">1 400 + 460 = 1 860</span>. Başta <span class="formula">+1</span> eklediğin için sonunda <span class="formula">1</span> çıkar: <strong>1 859</strong>!</p>
+          <div class="callout callout-warn">
+            <strong>Sınav Tuzağı:</strong> Alt alta toplamada eldeyi bir sonraki basamağa eklemeyi unutma; çıkarmada ise "küçükten büyük çıkmaz" deyip ters çıkarma (<span class="formula">0 − 5</span> yerine <span class="formula">5 − 0</span>) sakın yapma!
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 4 -->
+      <article class="card lesson-card" data-lesson="3">
+        <div class="lesson-top">
+          <div>
+            <span class="badge b-teal">Bölüm 4</span>
+            <h3 style="display:inline-block; margin-left:6px;">Çarpma, Bölme ve Kalanı Yorumlama</h3>
+          </div>
+          <button class="btn btn-sm lesson-toggle" data-lesson-btn="3" type="button">Okudum, Anladım ✓</button>
+        </div>
+        <div class="lesson-body">
+          <ul>
+            <li><strong>Kısa yoldan çarpma / bölme:</strong> <span class="formula">10, 100, 1 000</span> ile çarparken sayının sağına sıfır ekle; bölerken sıfır sil. (Örn: <span class="formula">345 × 100 = 34 500</span>, <span class="formula">34 500 ÷ 10 = 3 450</span>).</li>
+            <li><strong>Pratik <span class="formula">× 25</span> ve <span class="formula">÷ 5</span>:</strong> <span class="formula">25</span> ile çarpmak için önce <span class="formula">4</span>'e böl, sonra <span class="formula">100</span> ile çarp (<span class="formula">432 × 25 = 108 × 100 = 10 800</span>). <span class="formula">5</span>'e bölmek için <span class="formula">2</span> ile çarpıp <span class="formula">10</span>'a böl (<span class="formula">390 ÷ 5 = 780 ÷ 10 = 78</span>).</li>
+            <li><strong>Çarpmada kaydırma:</strong> Onlar basamağıyla çarpılan 2. satır mutlaka <strong>bir basamak sola</strong> kaydırılır!</li>
+            <li><strong>Bölme doğrulama kuralı:</strong> <span class="formula">Bölünen = Bölen × Bölüm + Kalan</span> ve her zaman <strong><span class="formula">Kalan &lt; Bölen</span></strong> olmalıdır! Bir sayının bölünende alabileceği en büyük değer için kalanı <span class="formula">Bölen − 1</span> seç.</li>
+          </ul>
+          <h4 style="margin: 14px 0 6px;">Günlük Hayat Problemlerinde Kalanı Yorumlamanın 3 Altın Kuralı</h4>
+          <div class="three-col">
+            <div class="mini-box" style="border-top: 3px solid var(--primary);">
+              <strong>1. Kalanı Yukarı Yuvarla (+1 Ekle)</strong>
+              <em>"Herkes geziye gidecek"</em>, <em>"tüm kitaplar rafa sığacak"</em> gibi cümlelerde artanlar da taşınacağı için <strong>Bölüm + 1</strong> alınır.
+            </div>
+            <div class="mini-box" style="border-top: 3px solid var(--teal);">
+              <strong>2. Kalanı At (Tam Paket)</strong>
+              <em>"Sadece tam dolu kutular satılacak"</em>, <em>"en fazla kaç tam paket hazırlanır?"</em> sorularında artan yeni bir kutu etmez; cevap sadece <strong>Bölüm</strong> olur.
+            </div>
+            <div class="mini-box" style="border-top: 3px solid #d97706;">
+              <strong>3. Kalanın Kendisini Al</strong>
+              <em>"Son araçta kaç yolcu var?"</em>, <em>"kaç kurabiye artar?"</em> sorularında cevap doğrudan <strong>Kalan</strong> olur. (Boş koltuk: <span class="formula">Bölen − Kalan</span>).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 5 -->
+      <article class="card lesson-card" data-lesson="4">
+        <div class="lesson-top">
+          <div>
+            <span class="badge b-green">Bölüm 5</span>
+            <h3 style="display:inline-block; margin-left:6px;">4 Adımda Günlük Hayat Problemi Çözme Planı</h3>
+          </div>
+          <button class="btn btn-sm lesson-toggle" data-lesson-btn="4" type="button">Okudum, Anladım ✓</button>
+        </div>
+        <div class="lesson-body">
+          <p>Uzun yeni nesil ve klasik günlük hayat sorularında hata yapmamak için şu 4 adımı sırayla uygula:</p>
+          <ol style="margin: 8px 0 12px 20px;">
+            <li style="margin-bottom:6px;"><strong>Anla:</strong> Verilen sayıları ve birimleri (TL, kg, km, kişi, litre) işaretle. <em>"Senden tam olarak ne isteniyor?"</em> sorusunu kendi cümlenle söyle.</li>
+            <li style="margin-bottom:6px;"><strong>Planla & Tahmin Et:</strong> <em>"Daha fazla / katı"</em> ifadeleri genellikle toplama-çarpmaya; <em>"farkı / kalan / eşit paylaşım"</em> ifadeleri çıkarma-bölmeye işaret eder. Önce yaklaşık cevabı tahmin et.</li>
+            <li style="margin-bottom:6px;"><strong>Uygula:</strong> İşlemleri alt alta düzenli yap. Çok adımlı sorularda her adımın yanına ne bulduğunu yaz (ör. <em>"5. ve 6. sınıflar toplamı = 3 010"</em>).</li>
+            <li style="margin-bottom:6px;"><strong>Kontrol Et & Yorumla:</strong> Sorunun son cümlesini tekrar oku. Birimini yazmayı, gerekiyorsa kalanı yorumlamayı unutma!</li>
+          </ol>
+          <div class="callout callout-ok">
+            <strong>Hızlı Kontrol Listesi:</strong> "En az" mı, "en fazla" mı soruldu? • "Önceki değerden farkı" mı, "son durum" mu istendi? • "Bir tanesi" mi, "tümü" mü? Bu üç kontrol, sınav puanını en hızlı yükselten hamledir!
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== 10 KLASİK SORU ===================== -->
+    <section id="klasik" class="section-view">
+      <div class="section-header">
+        <div>
+          <h2>10 Adet Klasik (Açık Uçlu) Günlük Hayat Sorusu</h2>
+          <p class="muted">Her soru 10 puandır. Önce kâğıda veya not kutusuna çöz, sonra çözüm anahtarıyla kendini değerlendir.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="badge b-blue" id="classicScoreBadge" style="font-size:0.9rem; padding:6px 14px;">Puan: 0 / 100</span>
+        </div>
+      </div>
+
+      <div id="classicList"></div>
+    </section>
+
+    <!-- ===================== 20 TEST SORUSU ===================== -->
+    <section id="test" class="section-view">
+      <div class="section-header">
+        <div>
+          <h2>20 Adet Çoktan Seçmeli Test Sorusu</h2>
+          <p class="muted">Günlük hayat bağlamlı MEB / Maarif Modeli tarzında sorular</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="test-toolbar">
+          <div class="mode-switch">
+            <button class="btn btn-primary btn-sm" id="modeStudyBtn" type="button">💡 Çalışma Modu (Anında Dönüt)</button>
+            <button class="btn btn-sm" id="modeExamBtn" type="button">⏱️ Sınav Modu (40 Dk Süreli)</button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="timer-pill" id="examTimer" style="display:none;">⏱️ 40:00</span>
+            <button class="btn btn-teal btn-sm" id="finishExamBtn" type="button" style="display:none;">✓ Sınavı Bitir</button>
+            <button class="btn btn-sm" id="resetTestBtn" type="button">↺ Testi Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="filter-row" id="topicFilters"></div>
+        <div class="bubble-grid" id="bubbleGrid" aria-label="Soru gezgini"></div>
+      </div>
+
+      <!-- Sınav Sonuç Kartı -->
+      <div class="card" id="examResultCard" style="display:none; border: 2px solid var(--primary);"></div>
+
+      <!-- Test Soruları -->
+      <div id="testList"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Mehmet için hazırlanmış <strong>5. Sınıf Matematik – Sayılar ve Nicelikler (1)</strong> sınav hazırlık sitesi • Türkiye Yüzyılı Maarif Modeli ile uyumlu • İlerlemeniz yalnızca bu cihazdaki tarayıcıda saklanır.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "mehmet_mat5_sn1_v1";
+
+      /* ===================== VERİLER: 10 KLASİK SORU ===================== */
+      const CLASSIC_QUESTIONS = [
+        {
+          id: 1,
+          topic: "Bölükler ve Basamak Değeri",
+          difficulty: "Temel",
+          points: 10,
+          text:
+            "Bir çevre derneğinin üç yıl boyunca topladığı geri dönüştürülmüş kâğıt miktarı toplam 24 085 607 kilogramdır.\n\na) Bu sayıyı milyonlar, binler ve birler bölüğüne ayırarak yazınız ve okunuşunu belirtiniz.\nb) Sayıdaki 8 ve 6 rakamlarının basamak değerleri toplamını bulunuz.",
+          hint: "Sayıyı sağdan sola üçerli grupla. 8 rakamı on binler, 6 rakamı ise yüzler basamağındadır.",
+          solution:
+            "a) Bölükler:\n• Milyonlar bölüğü: 24\n• Binler bölüğü: 085\n• Birler bölüğü: 607\nOkunuşu: \"Yirmi dört milyon seksen beş bin altı yüz yedi\"\n\nb) Basamak değerleri:\n• 8 rakamı (on binler basamağı) → 8 × 10 000 = 80 000\n• 6 rakamı (yüzler basamağı) → 6 × 100 = 600\n• Toplam: 80 000 + 600 = 80 600",
+          rubric: "Puanlama: Bölüklere ayırma 2p, doğru okunuş 3p, basamak değerlerini bulma 3p, toplama sonucu (80 600) 2p."
+        },
+        {
+          id: 2,
+          topic: "Karşılaştırma ve Sıralama",
+          difficulty: "Temel",
+          points: 10,
+          text:
+            "Dört farklı şehirdeki halk kütüphanesinin kitap sayıları aşağıda verilmiştir:\n• Ankara Şube: 3 405 890\n• İzmir Şube: 3 450 098\n• Bursa Şube: 3 045 980\n• Antalya Şube: 3 450 809\n\na) Şubeleri kitap sayısına göre büyükten küçüğe (>) sembolü kullanarak sıralayınız.\nb) En çok kitaba sahip şube ile en az kitaba sahip şube arasındaki farkı hesaplayınız.",
+          hint: "Hepsi 7 basamaklı olduğu için milyonlar, yüz binler, on binler ve yüzler basamağını soldan sağa sırayla karşılaştır.",
+          solution:
+            "a) Soldan sağa karşılaştırma:\nMilyonlar basamağı hepsinde 3.\nYüz binler basamağında Bursa 0 olduğu için en küçüktür (3 045 980).\nAnkara'nın on binler basamağı 0 (3 405 890).\nAntalya ve İzmir'de ilk dört basamak aynı (3 450); yüzler basamağında 8 > 0 olduğundan Antalya > İzmir.\n\nSıralama: 3 450 809 > 3 450 098 > 3 405 890 > 3 045 980\n(Antalya > İzmir > Ankara > Bursa)\n\nb) Fark (En çok − En az):\n3 450 809 − 3 045 980 = 404 829 kitap.\n(Sağlama: 3 045 980 + 404 829 = 3 450 809)",
+          rubric: "Puanlama: Doğru sıralama ve sembol kullanımı 5p, çıkarma işlemi ve doğru sonuç (404 829) 5p."
+        },
+        {
+          id: 3,
+          topic: "Yuvarlama ve Tahmin",
+          difficulty: "Temel",
+          points: 10,
+          text:
+            "Mehmet'in ailesi yeni beyaz eşya almak için bir mağazaya gitti. Ürünlerin fiyatları:\n• Buzdolabı: 28 740 TL\n• Çamaşır makinesi: 19 380 TL\n• Bulaşık makinesi: 16 850 TL\n\na) Fiyatları en yakın binliğe yuvarlayarak toplam tutarı tahmin ediniz.\nb) Gerçek toplam tutarı bulunuz ve tahmin ile gerçek tutar arasındaki farkın kaç TL olduğunu yazınız.",
+          hint: "En yakın binliğe yuvarlarken yüzler basamağına bak: 5 ve üzeri yukarı, 5'ten küçükse kendi binliğine.",
+          solution:
+            "a) En yakın binliğe yuvarlama:\n• 28 740 → yüzler 7 (≥5) → 29 000 TL\n• 19 380 → yüzler 3 (<5) → 19 000 TL\n• 16 850 → yüzler 8 (≥5) → 17 000 TL\nTahminî toplam: 29 000 + 19 000 + 17 000 = 65 000 TL\n\nb) Gerçek toplam:\n• 28 740 + 19 380 = 48 120 TL\n• 48 120 + 16 850 = 64 970 TL\nTahmin ile gerçek tutar arasındaki fark:\n65 000 − 64 970 = 30 TL (Tahmin, gerçek tutardan 30 TL fazladır.)",
+          rubric: "Puanlama: Üç sayıyı doğru yuvarlama 3p, tahminî toplam (65 000) 2p, gerçek toplam (64 970) 3p, fark (30 TL) 2p."
+        },
+        {
+          id: 4,
+          topic: "Toplama ve Çıkarma",
+          difficulty: "Orta",
+          points: 10,
+          text:
+            "Bir okulun fidan dikme kampanyasında 5., 6. ve 7. sınıflar toplam 4 250 fidan dikmiştir.\n• 5. sınıflar 1 385 fidan dikmiştir.\n• 6. sınıflar, 5. sınıflardan 240 fidan daha fazla dikmiştir.\n• Kalan fidanları ise 7. sınıflar dikmiştir.\n\nBuna göre 7. sınıfların diktiği fidan sayısını adım adım bulunuz.",
+          hint: "Önce 6. sınıfların diktiği fidan sayısını bul, sonra 5. ve 6. sınıfları toplayıp genel toplamdan çıkar.",
+          solution:
+            "1. Adım — 6. sınıflar:\n1 385 + 240 = 1 625 fidan\n\n2. Adım — 5. ve 6. sınıfların toplamı:\n1 385 + 1 625 = 3 010 fidan\n\n3. Adım — 7. sınıflar:\n4 250 − 3 010 = 1 240 fidan\n\nKontrol: 1 385 + 1 625 + 1 240 = 4 250 fidan. ✓",
+          rubric: "Puanlama: 6. sınıflar (1 625) 3p, ara toplam (3 010) 3p, 7. sınıflar (1 240) ve kontrol 4p."
+        },
+        {
+          id: 5,
+          topic: "Çok Adımlı İşlemler",
+          difficulty: "Orta",
+          points: 10,
+          text:
+            "Bir kargo aracı pazartesi sabahı kilometre sayacı 148 765 km iken yola çıkmıştır. Araç;\n• Pazartesi günü 425 km,\n• Salı günü pazartesiden 118 km daha az,\n• Çarşamba günü ise salı gününün 2 katı kadar yol gitmiştir.\n\nÇarşamba akşamı aracın kilometre sayacı kaçı gösterir?",
+          hint: "Her günün yolunu sırayla bul (Pzt, Sal, Çar). Üçünü toplayıp başlangıç sayacına eklemeyi unutma!",
+          solution:
+            "• Pazartesi: 425 km\n• Salı: 425 − 118 = 307 km\n• Çarşamba: 307 × 2 = 614 km\n\nÜç günlük toplam yol:\n425 + 307 + 614 = 732 + 614 = 1 346 km\n\nÇarşamba akşamı sayaç:\n148 765 + 1 346 = 150 111 km",
+          rubric: "Puanlama: Salı (307) 2p, Çarşamba (614) 2p, toplam yol (1 346) 3p, yeni sayaç (150 111 km) 3p."
+        },
+        {
+          id: 6,
+          topic: "Çarpma Problemleri",
+          difficulty: "Orta",
+          points: 10,
+          text:
+            "Bir zeytinyağı üreticisi hasat sonunda elde ettiği yağın tamamını;\n• 5 litrelik tenekelerden 148 adet,\n• 10 litrelik tenekelerden 86 adet olacak şekilde doldurmuştur.\n\nÜretici tüm zeytinyağının litresini 280 TL'den sattığına göre toplam kaç TL gelir elde eder?",
+          hint: "Önce toplam kaç litre zeytinyağı olduğunu hesapla, ardından litre fiyatıyla (280 TL) çarp.",
+          solution:
+            "1. Adım — 5 litrelik tenekelerdeki yağ:\n148 × 5 = 740 litre\n\n2. Adım — 10 litrelik tenekelerdeki yağ:\n86 × 10 = 860 litre\n\n3. Adım — Toplam zeytinyağı:\n740 + 860 = 1 600 litre\n\n4. Adım — Toplam gelir:\n1 600 × 280 = (16 × 28) × 1 000 = 448 × 1 000 = 448 000 TL",
+          rubric: "Puanlama: 740 L 2p, 860 L 2p, toplam 1 600 L 2p, 1 600 × 280 = 448 000 TL 4p."
+        },
+        {
+          id: 7,
+          topic: "Kalanlı Bölme ve Yorumlama",
+          difficulty: "Sınav Düzeyi",
+          points: 10,
+          text:
+            "Bir ortaokulun düzenleyeceği Bilim Merkezi gezisine 318 öğrenci ve 17 öğretmen katılacaktır. Kiralanacak servis araçlarının her biri en fazla 24 yolcu alabilmektedir.\n\na) Herkesin aynı anda geziye gidebilmesi için en az kaç servis aracı gereklidir?\nb) Araçlar tamamen doldurulduğunda son serviste kaç yolcu bulunur ve kaç boş koltuk kalır?",
+          hint: "Öğretmenleri de toplam yolcu sayısına eklemeyi unutma! Kalan yolcuları geride bırakamayacağın için +1 araç gerekecek.",
+          solution:
+            "Toplam yolcu sayısı:\n318 + 17 = 335 kişi\n\nBölme işlemi:\n335 ÷ 24 = 13 (bölüm), Kalan = 23\n(Kontrol: 24 × 13 = 312; 312 + 23 = 335 ✓)\n\na) 13 servis tamamen dolar. Kalan 23 yolcu için 1 servis daha gerektiğinden:\n13 + 1 = 14 servis aracı gereklidir.\n\nb) Son serviste kalan 23 yolcu oturur.\nBoş koltuk sayısı: 24 − 23 = 1 boş koltuk.",
+          rubric: "Puanlama: Toplam yolcu (335) 2p, bölme (13 kalan 23) 3p, en az 14 servis 3p, son serviste 23 yolcu / 1 boş koltuk 2p."
+        },
+        {
+          id: 8,
+          topic: "Bölmede Verilmeyeni Bulma",
+          difficulty: "Sınav Düzeyi",
+          points: 10,
+          text:
+            "Bir çiftlikteki yumurtalar her biri 18 yumurta alan viyollere yerleştiriliyor. Toplam 67 viyol tamamen doluyor ve birkaç yumurta artıyor.\n\na) Artan yumurta sayısı en fazla kaç olabilir?\nb) Artan yumurta sayısı en fazla olduğunda çiftlikte toplam kaç yumurta vardır? (Artan yumurtalar için de 1 viyol alınırsa toplam kaç viyol kullanılmış olur?)",
+          hint: "Bölme kuralını hatırla: Kalan her zaman bölenden küçük olmalıdır (Kalan < 18).",
+          solution:
+            "a) Bölen 18 olduğuna göre kalan en fazla 18'den 1 küçük olabilir:\nEn fazla kalan = 18 − 1 = 17 yumurta\n\nb) Bölünen = Bölen × Bölüm + Kalan:\n• 18 × 67 = 1 206 yumurta (tam viyoller)\n• 1 206 + 17 = 1 223 yumurta (toplam)\n\nArtan 17 yumurta için de 1 viyol daha alınırsa toplam 67 + 1 = 68 viyol kullanılmış olur.",
+          rubric: "Puanlama: En büyük kalan (17) 3p, çarpma (1 206) 3p, toplam yumurta (1 223) 3p, 68 viyol açıklaması 1p."
+        },
+        {
+          id: 9,
+          topic: "Bütçe ve Taksit Planlama",
+          difficulty: "Sınav Düzeyi",
+          points: 10,
+          text:
+            "Mehmet'in ablası bir dizüstü bilgisayar almak istiyor. Mağaza iki ödeme seçeneği sunuyor:\n• 1. Seçenek (Peşin): Toplam 17 850 TL\n• 2. Seçenek (Taksitli): Toplam 19 200 TL (4 200 TL peşinat, kalanı 12 eşit taksit)\n\na) 2. Seçenekte aylık taksit tutarı kaç TL olur?\nb) 1. Seçeneği tercih eden kişi 2. Seçeneğe göre toplam kaç TL daha az öder?",
+          hint: "Taksitli toplam fiyattan önce peşinatı çıkar; kalan tutarı taksit sayısına (12) böl.",
+          solution:
+            "a) Taksitlendirilecek kalan tutar:\n19 200 − 4 200 = 15 000 TL\n\nAylık taksit tutarı:\n15 000 ÷ 12 = 1 250 TL\n(Kontrol: 1 250 × 12 = 15 000 ✓)\n\nb) Peşin ödemenin sağladığı avantaj:\n19 200 − 17 850 = 1 350 TL daha az öder.",
+          rubric: "Puanlama: Kalan tutar (15 000 TL) 3p, aylık taksit (1 250 TL) 4p, seçenekler arası fark (1 350 TL) 3p."
+        },
+        {
+          id: 10,
+          topic: "Karma Günlük Hayat Problemi",
+          difficulty: "Sınav Düzeyi",
+          points: 10,
+          text:
+            "Bir okulun dayanışma kermesinde;\n• 145 adet simit tanesi 15 TL'den,\n• 84 adet poğaça tanesi 20 TL'den,\n• 65 bardak limonata bardağı 25 TL'den satılmıştır.\n\nMalzemeler için önceden 1 430 TL masraf yapılmıştır. Kalan net gelirin tamamı 3 kardeş okula eşit olarak bağışlanacağına göre her bir okula kaç TL bağış yapılır?",
+          hint: "Üç ürünün satış gelirini ayrı ayrı bulup topla, sonra masrafı çıkarıp 3'e böl.",
+          solution:
+            "1. Adım — Ürün gelirleri:\n• Simit: 145 × 15 = 2 175 TL\n• Poğaça: 84 × 20 = 1 680 TL\n• Limonata: 65 × 25 = 1 625 TL\n\n2. Adım — Toplam brüt gelir:\n2 175 + 1 625 + 1 680 = 3 800 + 1 680 = 5 480 TL\n\n3. Adım — Net gelir (masraf çıkarılınca):\n5 480 − 1 430 = 4 050 TL\n\n4. Adım — Her kardeş okula bağış:\n4 050 ÷ 3 = 1 350 TL\n(Kontrol: 1 350 × 3 = 4 050 ✓)",
+          rubric: "Puanlama: Satış gelirleri (2 175 / 1 680 / 1 625) 3p, toplam gelir (5 480) 2p, net gelir (4 050) 2p, eşit paylaşım (1 350 TL) 3p."
+        }
+      ];
+
+      /* ===================== VERİLER: 20 TEST SORUSU ===================== */
+      const TEST_TOPICS = [
+        "Tümü",
+        "Sayılar ve Bölükler",
+        "Yuvarlama ve Tahmin",
+        "Toplama ve Çıkarma",
+        "Çarpma ve Bölme",
+        "Günlük Hayat"
+      ];
+
+      const TEST_QUESTIONS = [
+        {
+          id: 1,
+          topic: "Sayılar ve Bölükler",
+          text: "Bir ülkenin nüfusu \"yetmiş dört milyon otuz bin altı yüz beş\" olarak okunmaktadır. Bu nüfusun haber bülteninde rakamlarla doğru yazılışı hangisidir?",
+          options: ["74 300 605", "74 030 605", "74 003 650", "74 030 650"],
+          correct: 1, // B
+          explanation: "Bölüklere göre yazalım: Milyonlar bölüğü = 74, binler bölüğü = 030 (üç basamaklı olmalı!), birler bölüğü = 605. Doğru yazılış: 74 030 605."
+        },
+        {
+          id: 2,
+          topic: "Sayılar ve Bölükler",
+          text: "Bir ilin yıllık su tüketim miktarı 18 457 209 metreküptür. Bu sayıdaki binler bölüğünde bulunan en büyük rakamın basamak değeri kaçtır?",
+          options: ["400 000", "7", "700", "7 000"],
+          correct: 3, // D
+          explanation: "18 457 209 sayısının binler bölüğünde 457 yer alır. Bu bölükteki en büyük rakam 7'dir. 7 rakamı binler basamağında olduğu için basamak değeri 7 × 1 000 = 7 000'dir."
+        },
+        {
+          id: 3,
+          topic: "Sayılar ve Bölükler",
+          text: "Mehmet bir bilgi yarışmasında 5, 0, 8, 2, 0, 4, 9 rakamlarının yazılı olduğu kartların tamamını birer kez kullanarak en küçük 7 basamaklı doğal sayıyı oluşturacaktır. Oluşturduğu şifre hangisidir?",
+          options: ["2 004 589", "2 040 589", "2 458 900", "204 589"],
+          correct: 0, // A
+          explanation: "7 basamaklı olması için en başa 0 gelemez; bu yüzden sıfır dışındaki en küçük rakam olan 2 başa yazılır. Ardından iki adet 0 ve kalan rakamlar küçükten büyüğe dizilir: 2 004 589."
+        },
+        {
+          id: 4,
+          topic: "Sayılar ve Bölükler",
+          text: "Dört hafta sonu bir stadyuma gelen seyirci sayıları:\n• 1. Hafta: 42 809   • 2. Hafta: 42 908\n• 3. Hafta: 42 098   • 4. Hafta: 42 890\n\nEn çok ve en az seyircinin geldiği haftalar hangisidir?",
+          options: [
+            "En çok: 2. Hafta — En az: 1. Hafta",
+            "En çok: 2. Hafta — En az: 3. Hafta",
+            "En çok: 4. Hafta — En az: 3. Hafta",
+            "En çok: 4. Hafta — En az: 1. Hafta"
+          ],
+          correct: 1, // B
+          explanation: "Binler bölükleri aynı (42). Birler bölüklerini sıralarsak: 908 > 890 > 809 > 098. En çok 2. Hafta (42 908), en az 3. Hafta (42 098)."
+        },
+        {
+          id: 5,
+          topic: "Sayılar ve Bölükler",
+          text: "Bir bilim müzesinin yıllık ziyaretçi sayısı:\n\"6 yüz binlik + 4 on binlik + 7 yüzlük + 3 birlik\"\nşeklinde çözümlenmiştir. Bu müzeyi bir yılda toplam kaç kişi ziyaret etmiştir?",
+          options: ["64 703", "640 073", "604 730", "640 703"],
+          correct: 3, // D
+          explanation: "600 000 + 40 000 + 0 (binlik yok) + 700 + 0 (onluk yok) + 3 = 640 703 kişi."
+        },
+        {
+          id: 6,
+          topic: "Yuvarlama ve Tahmin",
+          text: "Bir fırın cumartesi günü 1 864, pazar günü 2 142 ekmek satmıştır. Her bir günün satışı en yakın yüzlüğe yuvarlanarak hafta sonu toplamı tahmin edilirse kaç ekmek bulunur?",
+          options: ["3 900", "4 000", "4 100", "4 006"],
+          correct: 1, // B
+          explanation: "1 864'ün onlar basamağı 6 → 1 900'e yuvarlanır. 2 142'nin onlar basamağı 4 → 2 100'e yuvarlanır. Tahminî toplam: 1 900 + 2 100 = 4 000. (4 006 gerçek toplamdır.)"
+        },
+        {
+          id: 7,
+          topic: "Yuvarlama ve Tahmin",
+          text: "En yakın binliğe yuvarlandığında 5 000 olan en büyük doğal sayı bir ilçedeki ağaç sayısını göstermektedir. Bu ilçede en fazla kaç ağaç olabilir?",
+          options: ["5 400", "5 490", "5 499", "5 500"],
+          correct: 2, // C
+          explanation: "En yakın binliğe yuvarlandığında 5 000 olan sayılar 4 500 ile 5 499 arasındadır. 5 500 sayısı 6 000'e yuvarlanacağı için en büyük değer 5 499'dur."
+        },
+        {
+          id: 8,
+          topic: "Yuvarlama ve Tahmin",
+          text: "Bir mağazadan 1 399 TL'ye kulaklık ve 460 TL'ye klavye alan bir müşteri, toplam tutarı zihinden kolayca bulmak için aşağıdaki stratejilerden hangisini doğru uygulamıştır?",
+          options: [
+            "1 400 + 460 = 1 860, ardından 1 860 − 1 = 1 859 TL",
+            "1 400 + 460 = 1 860, ardından 1 860 + 1 = 1 861 TL",
+            "1 300 + 400 = 1 700, ardından 1 700 + 60 = 1 760 TL",
+            "1 400 + 460 = 1 860, ardından 1 860 − 10 = 1 850 TL"
+          ],
+          correct: 0, // A
+          explanation: "1 399 sayısını 1 400 yaparken +1 eklediğimiz için işlem sonunda telafi amacıyla 1 çıkarmamız gerekir: 1 860 − 1 = 1 859 TL."
+        },
+        {
+          id: 9,
+          topic: "Toplama ve Çıkarma",
+          text: "İki faturanın toplamında bazı rakamlar silinmiştir:\n\n  3 □ 4 8\n+ 2 5 △ 6\n─────────\n  5 7 9 4\n\nBuna göre □ + △ işleminin sonucu kaçtır?",
+          options: ["5", "6", "7", "8"],
+          correct: 1, // B
+          explanation: "Birler: 8 + 6 = 14 (4 yaz, elde 1). Onlar: 4 + △ + 1 = 9 → △ = 4. Yüzler (elde yok): □ + 5 = 7 → □ = 2. O hâlde □ + △ = 2 + 4 = 6. (Kontrol: 3 248 + 2 546 = 5 794 ✓)"
+        },
+        {
+          id: 10,
+          topic: "Toplama ve Çıkarma",
+          text: "Bir halk kütüphanesinde başlangıçta bulunan 12 400 kitaptan bir kısmı ödünç verildiğinde raflarda 8 745 kitap kalmıştır. Ödünç verilen kitap sayısı kaçtır?",
+          options: ["3 665", "3 755", "4 345", "3 655"],
+          correct: 3, // D
+          explanation: "Eksilen − Fark = Çıkan → 12 400 − 8 745 = 3 655 kitap. (Kontrol: 8 745 + 3 655 = 12 400 ✓)"
+        },
+        {
+          id: 11,
+          topic: "Toplama ve Çıkarma",
+          text: "Bir su deposunda başlangıçtaki sudan bir miktarı kullanıldıktan sonra kalan hesaplanırken eksilen, çıkan ve farkın toplamının 4 860 litre olduğu görülüyor. Depoda başlangıçta kaç litre su vardı?",
+          options: ["1 215", "2 860", "2 430", "9 720"],
+          correct: 2, // C
+          explanation: "Çıkan + Fark = Eksilen olduğundan (Eksilen + Çıkan + Fark) = 2 × Eksilen olur. O hâlde başlangıçtaki su (eksilen) = 4 860 ÷ 2 = 2 430 litredir."
+        },
+        {
+          id: 12,
+          topic: "Toplama ve Çıkarma",
+          text: "Şehirlerarası bir otobüste başlangıçta 42 yolcu vardır. İlk durakta 15 yolcu inip 9 yolcu binmiş; ikinci durakta ise 12 yolcu inip 21 yolcu binmiştir. Son durumda otobüste kaç yolcu vardır?",
+          options: ["45", "39", "42", "48"],
+          correct: 0, // A
+          explanation: "1. durak sonrası: 42 − 15 + 9 = 36 yolcu. 2. durak sonrası: 36 − 12 + 21 = 45 yolcu."
+        },
+        {
+          id: 13,
+          topic: "Çarpma ve Bölme",
+          text: "Bir yardım derneği, her birinde 100 kg un bulunan 345 çuval un toplamıştır. Unların tamamı her aileye 10 kg verilecek şekilde paketlendiğinde toplam kaç aileye dağıtım yapılabilir?",
+          options: ["345", "34 500", "345 000", "3 450"],
+          correct: 3, // D
+          explanation: "Toplam un: 345 × 100 = 34 500 kg. Aile sayısı: 34 500 ÷ 10 = 3 450 aile. (Kısa yol: 100 ÷ 10 = 10; 345 × 10 = 3 450.)"
+        },
+        {
+          id: 14,
+          topic: "Çarpma ve Bölme",
+          text: "Bir meyve bahçesinde 24 sıra elma ağacı ve her sırada 18 ağaç vardır. Her ağaçtan ortalama 25 kg elma toplandığına göre bahçeden toplam kaç kg elma elde edilir?",
+          options: ["9 600", "10 800", "11 200", "12 400"],
+          correct: 1, // B
+          explanation: "Ağaç sayısı: 24 × 18 = 432 ağaç. Toplam elma: 432 × 25 = (432 ÷ 4) × 100 = 108 × 100 = 10 800 kg."
+        },
+        {
+          id: 15,
+          topic: "Çarpma ve Bölme",
+          text: "Bir market çalışanı 248 × 36 işlemini yaparken, 2. satırı bir basamak sola kaydırmayı unutarak alt alta toplamıştır. Çalışanın bulduğu hatalı sonuç kaçtır?",
+          options: ["2 232", "2 480", "8 928", "9 920"],
+          correct: 0, // A
+          explanation: "1. satır: 248 × 6 = 1 488. 2. satır: 248 × 3 = 744. Sola kaydırmayı unuttuğu için 1 488 + 744 = 2 232 bulmuştur. (8 928 doğru çarpımdır.)"
+        },
+        {
+          id: 16,
+          topic: "Çarpma ve Bölme",
+          text: "Bir pastane ürettiği 262 kurabiyeyi her birine 12 kurabiye sığan hediye kutularına dolduracaktır. Yalnızca tamamen dolu kutular satışa sunulacağına göre en fazla kaç kutu kurabiye satılabilir?",
+          options: ["10", "22", "21", "23"],
+          correct: 2, // C
+          explanation: "262 ÷ 12 = 21 (bölüm), Kalan = 10. Kalan 10 kurabiye bir kutuyu tamamen dolduramadığı için satışa sunulamaz; en fazla 21 tam kutu satılabilir."
+        },
+        {
+          id: 17,
+          topic: "Günlük Hayat",
+          text: "Bir okul kütüphanesine bağışlanan 500 roman, her biri en fazla 36 kitap alan raflara yerleştirilecektir. Tüm kitapların raflara yerleştirilmesi için en az kaç raf gerekir?",
+          options: ["12", "13", "15", "14"],
+          correct: 3, // D
+          explanation: "500 ÷ 36 = 13 (bölüm), Kalan = 32. Kalan 32 kitabın da yerleştirilmesi gerektiğinden 1 rafa daha ihtiyaç vardır: 13 + 1 = 14 raf."
+        },
+        {
+          id: 18,
+          topic: "Günlük Hayat",
+          text: "Bir fabrika ürettiği bilyeleri 16'şarlı paketlediğinde 28 paket tam doluyor ve bir miktar bilye artıyor. Üretilen toplam bilye sayısı en fazla kaç olabilir?",
+          options: ["448", "463", "462", "464"],
+          correct: 1, // B
+          explanation: "Kalan bölenden küçük olmalıdır; en büyük kalan 16 − 1 = 15 olur. Toplam bilye = 16 × 28 + 15 = 448 + 15 = 463."
+        },
+        {
+          id: 19,
+          topic: "Günlük Hayat",
+          text: "Bir kırtasiye, tanesi 15 TL olan defterlerden 8 tane ve tanesi 45 TL olan kalem kutularından 6 tane alan bir okula toplam tutarı 5 eşit taksitle ödeme imkânı tanımaktadır. Bir taksit tutarı kaç TL'dir?",
+          options: ["78", "68", "76", "82"],
+          correct: 0, // A
+          explanation: "Defter: 8 × 15 = 120 TL. Kalem kutusu: 6 × 45 = 270 TL. Toplam: 120 + 270 = 390 TL. Taksit: 390 ÷ 5 = 78 TL."
+        },
+        {
+          id: 20,
+          topic: "Günlük Hayat",
+          text: "Eski bulaşık makinesi her yıkamada 45 litre su, yeni tasarruflu makine ise her yıkamada 12 litre su harcamaktadır. Makine bir yılda 200 kez çalıştırıldığına göre yeni makine sayesinde bir yılda kaç litre su tasarrufu sağlanır?",
+          options: ["2 400", "3 300", "6 600", "9 000"],
+          correct: 2, // C
+          explanation: "Yıkama başına tasarruf: 45 − 12 = 33 litre. 200 yıkamada: 33 × 200 = 6 600 litre tasarruf sağlanır. (Kontrol: 9 000 − 2 400 = 6 600 ✓)"
+        }
+      ];
+
+      /* ===================== DURUM YÖNETİMİ ===================== */
+      const defaultState = () => ({
+        theme: "light",
+        lessonsDone: [false, false, false, false, false],
+        classicNotes: {},
+        classicGrades: {}, // id -> 10 | 5 | 0
+        testMode: "study", // "study" | "exam"
+        testTopic: "Tümü",
+        testAnswers: {},   // id -> optionIndex
+        examSubmitted: false,
+        examSecondsLeft: 40 * 60
+      });
+
+      let state = loadState();
+      let timerInterval = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      /* ===================== TEMA VE NAVİGASYON ===================== */
+      const themeToggle = document.getElementById("themeToggle");
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        themeToggle.textContent = state.theme === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema";
+      }
+      themeToggle.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveState();
+      });
+
+      function switchTab(targetId) {
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.target === targetId);
+        });
+        document.querySelectorAll(".section-view").forEach(s => {
+          s.classList.toggle("active", s.id === targetId);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.target));
+      });
+      document.querySelectorAll("[data-goto]").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.goto));
+      });
+
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        if (confirm("Mehmet'in tüm konu işaretleri, klasik notları, puanları ve test cevapları sıfırlanacak. Emin misiniz?")) {
+          stopTimer();
+          state = defaultState();
+          saveState();
+          applyTheme();
+          renderLessonsState();
+          renderClassicList();
+          renderTestView();
+          updateDashboard();
+        }
+      });
+
+      /* ===================== BÖLÜK & OKUNUŞ LABORATUVARI ===================== */
+      const placeNames = [
+        "Yüz milyonlar", "On milyonlar", "Milyonlar",
+        "Yüz binler", "On binler", "Binler",
+        "Yüzler", "Onlar", "Birler"
+      ];
+      const placeWeights = [
+        100000000, 10000000, 1000000,
+        100000, 10000, 1000,
+        100, 10, 1
+      ];
+
+      function formatWithSpaces(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      }
+
+      function readThreeDigits(n) {
+        const birler = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"];
+        const onlar = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"];
+        const y = Math.floor(n / 100);
+        const o = Math.floor((n % 100) / 10);
+        const b = n % 10;
+        const parts = [];
+        if (y === 1) parts.push("yüz");
+        else if (y > 1) parts.push(birler[y], "yüz");
+        if (o > 0) parts.push(onlar[o]);
+        if (b > 0) parts.push(birler[b]);
+        return parts.join(" ");
+      }
+
+      function numberToTurkish(digits) {
+        const clean = digits.replace(/^0+/, "");
+        if (!clean) return "Sıfır";
+        const pad = clean.padStart(9, "0");
+        const mil = parseInt(pad.slice(0, 3), 10);
+        const bin = parseInt(pad.slice(3, 6), 10);
+        const bir = parseInt(pad.slice(6, 9), 10);
+        const parts = [];
+        if (mil > 0) parts.push(readThreeDigits(mil) + " milyon");
+        if (bin === 1) parts.push("bin");
+        else if (bin > 1) parts.push(readThreeDigits(bin) + " bin");
+        if (bir > 0) parts.push(readThreeDigits(bir));
+        const res = parts.join(" ").trim();
+        return res.charAt(0).toLocaleUpperCase("tr-TR") + res.slice(1);
+      }
+
+      function renderLab() {
+        const input = document.getElementById("labInput");
+        let digits = input.value.replace(/\D/g, "").slice(0, 9);
+        if (!digits) digits = "0";
+        const clean = digits.replace(/^0+/, "") || "0";
+        const pad = clean.padStart(9, "0");
+        const startIdx = 9 - clean.length;
+
+        const table = document.getElementById("placeTable");
+        let html = `<thead>
+          <tr>
+            <th colspan="3" class="grp-milyon">Milyonlar Bölüğü</th>
+            <th colspan="3" class="grp-bin">Binler Bölüğü</th>
+            <th colspan="3" class="grp-bir">Birler Bölüğü</th>
+          </tr>
+          <tr>${placeNames.map(n => `<th>${n}</th>`).join("")}</tr>
+        </thead><tbody><tr>`;
+
+        const expandedParts = [];
+        for (let i = 0; i < 9; i++) {
+          const isActive = i >= startIdx;
+          const d = isActive ? pad[i] : "—";
+          html += `<td class="digit-cell" style="${isActive ? "" : "opacity:0.32"}">${d}</td>`;
+          if (isActive && pad[i] !== "0") {
+            expandedParts.push(formatWithSpaces(Number(pad[i]) * placeWeights[i]));
+          }
+        }
+        html += "</tr><tr>";
+        for (let i = 0; i < 9; i++) {
+          const isActive = i >= startIdx;
+          const val = isActive ? formatWithSpaces(Number(pad[i]) * placeWeights[i]) : "—";
+          html += `<td class="val-cell" style="${isActive ? "" : "opacity:0.32"}">${val}</td>`;
+        }
+        html += "</tr></tbody>";
+        table.innerHTML = html;
+
+        document.getElementById("labWords").textContent = numberToTurkish(clean);
+        document.getElementById("labExpanded").textContent = expandedParts.length ? expandedParts.join(" + ") : "0";
+      }
+
+      document.getElementById("labInput").addEventListener("input", renderLab);
+      document.querySelectorAll("[data-sample]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("labInput").value = btn.dataset.sample;
+          renderLab();
+        });
+      });
+      document.getElementById("labRandomBtn").addEventListener("click", () => {
+        const len = Math.floor(Math.random() * 4) + 6; // 6–9 basamak
+        let str = String(Math.floor(Math.random() * 9) + 1);
+        for (let i = 1; i < len; i++) {
+          str += Math.random() < 0.25 ? "0" : String(Math.floor(Math.random() * 10));
+        }
+        document.getElementById("labInput").value = str;
+        renderLab();
+      });
+
+      /* ===================== KONU ANLATIMI İLERLEMESİ ===================== */
+      function renderLessonsState() {
+        let count = 0;
+        document.querySelectorAll(".lesson-card").forEach(card => {
+          const idx = Number(card.dataset.lesson);
+          const done = Boolean(state.lessonsDone[idx]);
+          if (done) count++;
+          card.classList.toggle("done", done);
+          const btn = card.querySelector(".lesson-toggle");
+          btn.textContent = done ? "✅ Tamamlandı" : "Okudum, Anladım ✓";
+          btn.classList.toggle("btn-success", done);
+        });
+        document.getElementById("lessonBadge").textContent = `${count} / 5 Bölüm Tamamlandı`;
+      }
+
+      document.querySelectorAll(".lesson-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.lessonBtn);
+          state.lessonsDone[idx] = !state.lessonsDone[idx];
+          saveState();
+          renderLessonsState();
+          updateDashboard();
+        });
+      });
+
+      /* ===================== 10 KLASİK SORU ===================== */
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+      }
+
+      function renderClassicList() {
+        const container = document.getElementById("classicList");
+        container.innerHTML = CLASSIC_QUESTIONS.map(q => {
+          const savedNote = state.classicNotes[q.id] || "";
+          const grade = state.classicGrades[q.id];
+          const diffBadge = q.difficulty === "Temel" ? "b-green" : (q.difficulty === "Orta" ? "b-amber" : "b-red");
+          return `
+            <article class="card" id="classic-q-${q.id}">
+              <div class="classic-meta">
+                <div class="classic-tags">
+                  <span class="badge b-blue">Klasik Soru ${q.id}</span>
+                  <span class="badge b-teal">${escapeHtml(q.topic)}</span>
+                  <span class="badge ${diffBadge}">${escapeHtml(q.difficulty)}</span>
+                </div>
+                <span class="badge b-purple">${q.points} Puan</span>
+              </div>
+
+              <div class="question-text">${escapeHtml(q.text)}</div>
+
+              <textarea class="work-area" data-note-id="${q.id}" placeholder="Mehmet'in çözüm adımları / kısa notları (otomatik kaydedilir)...">${escapeHtml(savedNote)}</textarea>
+
+              <div class="classic-actions">
+                <button class="btn btn-amber btn-sm" type="button" data-toggle-hint="${q.id}">💡 İpucu Göster</button>
+                <button class="btn btn-teal btn-sm" type="button" data-toggle-sol="${q.id}">✓ Çözümü ve Puan Anahtarını Göster</button>
+              </div>
+
+              <div class="reveal-box hint-box" id="hint-${q.id}">
+                <strong>İpucu:</strong> ${escapeHtml(q.hint)}
+              </div>
+
+              <div class="reveal-box sol-box" id="sol-${q.id}">
+                <strong>Adım Adım Çözüm:</strong>
+                <div style="white-space:pre-line; margin-top:6px;">${escapeHtml(q.solution)}</div>
+                <div class="rubric-line">${escapeHtml(q.rubric)}</div>
+              </div>
+
+              <div class="self-grade">
+                <strong>Kendini Değerlendir:</strong>
+                <button class="grade-btn ${grade === 10 ? "selected-full" : ""}" type="button" data-grade-id="${q.id}" data-grade-val="10">Tam Yaptım (10p)</button>
+                <button class="grade-btn ${grade === 5 ? "selected-half" : ""}" type="button" data-grade-id="${q.id}" data-grade-val="5">Kısmen Yaptım (5p)</button>
+                <button class="grade-btn ${grade === 0 ? "selected-zero" : ""}" type="button" data-grade-id="${q.id}" data-grade-val="0">Tekrar Etmeliyim (0p)</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-note-id]").forEach(area => {
+          area.addEventListener("input", () => {
+            state.classicNotes[area.dataset.noteId] = area.value;
+            saveState();
+          });
+        });
+
+        container.querySelectorAll("[data-toggle-hint]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const box = document.getElementById("hint-" + btn.dataset.toggleHint);
+            const open = box.classList.toggle("open");
+            btn.textContent = open ? "İpucunu Gizle" : "💡 İpucu Göster";
+          });
+        });
+
+        container.querySelectorAll("[data-toggle-sol]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const box = document.getElementById("sol-" + btn.dataset.toggleSol);
+            const open = box.classList.toggle("open");
+            btn.textContent = open ? "Çözümü Gizle" : "✓ Çözümü ve Puan Anahtarını Göster";
+          });
+        });
+
+        container.querySelectorAll("[data-grade-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qid = btn.dataset.gradeId;
+            const val = Number(btn.dataset.gradeVal);
+            if (state.classicGrades[qid] === val) {
+              delete state.classicGrades[qid];
+            } else {
+              state.classicGrades[qid] = val;
+            }
+            saveState();
+            const card = document.getElementById("classic-q-" + qid);
+            card.querySelectorAll("[data-grade-id]").forEach(b => {
+              b.classList.remove("selected-full", "selected-half", "selected-zero");
+              const g = state.classicGrades[qid];
+              if (g === 10 && Number(b.dataset.gradeVal) === 10) b.classList.add("selected-full");
+              if (g === 5 && Number(b.dataset.gradeVal) === 5) b.classList.add("selected-half");
+              if (g === 0 && Number(b.dataset.gradeVal) === 0) b.classList.add("selected-zero");
+            });
+            updateDashboard();
+          });
+        });
+      }
+
+      /* ===================== 20 TEST SORUSU ===================== */
+      const letters = ["A", "B", "C", "D"];
+
+      function formatTimer(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimerIfNeeded() {
+        stopTimer();
+        if (state.testMode === "exam" && !state.examSubmitted) {
+          timerInterval = setInterval(() => {
+            if (state.examSecondsLeft > 0) {
+              state.examSecondsLeft--;
+              document.getElementById("examTimer").textContent = formatTimer(state.examSecondsLeft);
+              if (state.examSecondsLeft % 10 === 0) saveState();
+            } else {
+              stopTimer();
+              state.examSubmitted = true;
+              saveState();
+              renderTestView();
+              updateDashboard();
+              alert("Süre doldu Mehmet! Sınav sonuçların aşağıda hesaplandı.");
+            }
+          }, 1000);
+        }
+      }
+
+      function renderTestView() {
+        const isExam = state.testMode === "exam";
+        document.getElementById("modeStudyBtn").classList.toggle("btn-primary", !isExam);
+        document.getElementById("modeExamBtn").classList.toggle("btn-primary", isExam);
+        const timerEl = document.getElementById("examTimer");
+        const finishBtn = document.getElementById("finishExamBtn");
+        timerEl.style.display = isExam ? "inline-flex" : "none";
+        timerEl.textContent = formatTimer(state.examSecondsLeft);
+        finishBtn.style.display = (isExam && !state.examSubmitted) ? "inline-flex" : "none";
+
+        // Filtreler (sadece Çalışma Modunda göster)
+        const filterWrap = document.getElementById("topicFilters");
+        if (isExam) {
+          filterWrap.innerHTML = "";
+        } else {
+          filterWrap.innerHTML = TEST_TOPICS.map(t => `
+            <button type="button" class="filter-pill ${state.testTopic === t ? "active" : ""}" data-topic="${escapeHtml(t)}">${escapeHtml(t)}</button>
+          `).join("");
+          filterWrap.querySelectorAll(".filter-pill").forEach(pill => {
+            pill.addEventListener("click", () => {
+              state.testTopic = pill.dataset.topic;
+              saveState();
+              renderTestView();
+            });
+          });
+        }
+
+        const visibleQuestions = isExam || state.testTopic === "Tümü"
+          ? TEST_QUESTIONS
+          : TEST_QUESTIONS.filter(q => q.topic === state.testTopic);
+
+        // Soru Gezgini
+        const bubbleGrid = document.getElementById("bubbleGrid");
+        bubbleGrid.innerHTML = visibleQuestions.map(q => {
+          const ans = state.testAnswers[q.id];
+          let cls = "q-bubble";
+          if (ans !== undefined) {
+            if (!isExam || state.examSubmitted) {
+              cls += ans === q.correct ? " correct" : " wrong";
+            } else {
+              cls += " answered";
+            }
+          }
+          return `<button type="button" class="${cls}" data-jump="test-q-${q.id}">${q.id}</button>`;
+        }).join("");
+        bubbleGrid.querySelectorAll("[data-jump]").forEach(b => {
+          b.addEventListener("click", () => {
+            const el = document.getElementById(b.dataset.jump);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
+
+        // Sınav Sonuç Kartı
+        const resultCard = document.getElementById("examResultCard");
+        if (isExam && state.examSubmitted) {
+          let correctCount = 0, wrongCount = 0, emptyCount = 0;
+          const byTopic = {};
+          TEST_QUESTIONS.forEach(q => {
+            if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, ok: 0 };
+            byTopic[q.topic].total++;
+            const ans = state.testAnswers[q.id];
+            if (ans === undefined) emptyCount++;
+            else if (ans === q.correct) { correctCount++; byTopic[q.topic].ok++; }
+            else wrongCount++;
+          });
+          const score = correctCount * 5;
+          const msg = score >= 90 ? "Harika iş Mehmet! Sınav için tamamen hazırsın! 🌟"
+            : score >= 75 ? "Çok iyi gidiyorsun Mehmet! Sadece birkaç sorunun çözümünü gözden geçir."
+            : score >= 50 ? "Güzel bir başlangıç! Hata yaptığın konulara Konu Anlatımı sekmesinden tekrar göz at."
+            : "Pes etmek yok Mehmet! Önce konu özetini ve çözümleri incele, ardından yeniden dene.";
+
+          resultCard.style.display = "block";
+          resultCard.innerHTML = `
+            <h2 style="color: var(--primary);">📊 Sınav Sonuç Raporun</h2>
+            <p style="margin-bottom:14px;"><strong>${msg}</strong></p>
+            <div class="stats-grid" style="margin-bottom:14px;">
+              <div class="mini-box" style="text-align:center;"><strong>Puan</strong><span style="font-size:1.5rem;font-weight:800;color:var(--primary);">${score} / 100</span></div>
+              <div class="mini-box" style="text-align:center;"><strong>Doğru</strong><span style="font-size:1.5rem;font-weight:800;color:var(--success);">${correctCount}</span></div>
+              <div class="mini-box" style="text-align:center;"><strong>Yanlış</strong><span style="font-size:1.5rem;font-weight:800;color:var(--danger);">${wrongCount}</span></div>
+              <div class="mini-box" style="text-align:center;"><strong>Boş</strong><span style="font-size:1.5rem;font-weight:800;color:var(--text-muted);">${emptyCount}</span></div>
+            </div>
+            <h3 style="margin-bottom:8px;">Konu Bazlı Başarı</h3>
+            ${Object.entries(byTopic).map(([topic, d]) => {
+              const pct = Math.round((d.ok / d.total) * 100);
+              return `
+                <div class="topic-bar-row">
+                  <div class="topic-bar-label"><span>${escapeHtml(topic)}</span><span>${d.ok}/${d.total} (%${pct})</span></div>
+                  <div class="topic-bar-bg"><div class="topic-bar-fill" style="width:${pct}%; background:${pct >= 75 ? "var(--success)" : pct >= 50 ? "#d97706" : "var(--danger)"};"></div></div>
+                </div>
+              `;
+            }).join("")}
+          `;
+        } else {
+          resultCard.style.display = "none";
+        }
+
+        // Soruları listele
+        const listEl = document.getElementById("testList");
+        listEl.innerHTML = visibleQuestions.map(q => {
+          const ans = state.testAnswers[q.id];
+          const reveal = (!isExam && ans !== undefined) || (isExam && state.examSubmitted);
+          const isLocked = (isExam && state.examSubmitted);
+          const isCorrect = ans === q.correct;
+
+          const formattedText = q.id === 9
+            ? `<div class="question-text">İki faturanın toplamında bazı rakamlar silinmiştir:</div><div class="code-align">  3 □ 4 8\n+ 2 5 △ 6\n─────────\n  5 7 9 4</div><div class="question-text">Buna göre <strong>□ + △</strong> işleminin sonucu kaçtır?</div>`
+            : `<div class="question-text">${escapeHtml(q.text)}</div>`;
+
+          return `
+            <article class="card" id="test-q-${q.id}">
+              <div class="classic-meta">
+                <div class="classic-tags">
+                  <span class="badge b-blue">Test Soru ${q.id}</span>
+                  <span class="badge b-teal">${escapeHtml(q.topic)}</span>
+                </div>
+                ${reveal ? (ans === undefined ? `<span class="badge b-amber">Boş Bırakıldı</span>` : isCorrect ? `<span class="badge b-green">Doğru ✓</span>` : `<span class="badge b-red">Yanlış ✗</span>`) : ""}
+              </div>
+
+              ${formattedText}
+
+              <div class="options-list">
+                ${q.options.map((opt, idx) => {
+                  let cls = "opt-btn";
+                  if (reveal) {
+                    if (idx === q.correct) cls += " is-correct";
+                    else if (idx === ans && ans !== q.correct) cls += " is-wrong";
+                  } else if (idx === ans) {
+                    cls += " selected";
+                  }
+                  return `
+                    <button type="button" class="${cls}" ${isLocked ? "disabled" : ""} data-qid="${q.id}" data-opt="${idx}">
+                      <span class="opt-letter">${letters[idx]}</span>
+                      <span>${escapeHtml(opt)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="feedback-box ${reveal ? "show " + (isCorrect ? "ok" : "no") : ""}">
+                <strong>${ans === undefined ? `Doğru cevap: ${letters[q.correct]}` : isCorrect ? "Tebrikler Mehmet! Doğru cevap." : `Doğru cevap ${letters[q.correct]} seçeneği.`}</strong>
+                <div style="margin-top:4px;">${escapeHtml(q.explanation)}</div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll(".opt-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qid = Number(btn.dataset.qid);
+            const opt = Number(btn.dataset.opt);
+            state.testAnswers[qid] = opt;
+            saveState();
+            renderTestView();
+            updateDashboard();
+          });
+        });
+
+        startTimerIfNeeded();
+      }
+
+      document.getElementById("modeStudyBtn").addEventListener("click", () => {
+        state.testMode = "study";
+        stopTimer();
+        saveState();
+        renderTestView();
+      });
+
+      document.getElementById("modeExamBtn").addEventListener("click", () => {
+        state.testMode = "exam";
+        if (state.examSubmitted) {
+          if (confirm("Yeni bir süreli sınav başlatılsın mı? Mevcut test cevapların temizlenecek.")) {
+            state.testAnswers = {};
+            state.examSubmitted = false;
+            state.examSecondsLeft = 40 * 60;
+          }
+        }
+        saveState();
+        renderTestView();
+      });
+
+      document.getElementById("finishExamBtn").addEventListener("click", () => {
+        const answered = Object.keys(state.testAnswers).length;
+        const msg = answered < 20
+          ? `${20 - answered} soru boş görünüyor. Sınavı yine de bitirmek istiyor musun?`
+          : "Tüm soruları cevapladın! Sınavı bitirip sonucunu görmek istiyor musun?";
+        if (confirm(msg)) {
+          stopTimer();
+          state.examSubmitted = true;
+          saveState();
+          renderTestView();
+          updateDashboard();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("resetTestBtn").addEventListener("click", () => {
+        if (confirm("Testteki tüm işaretlemeler sıfırlansın mı?")) {
+          state.testAnswers = {};
+          state.examSubmitted = false;
+          state.examSecondsLeft = 40 * 60;
+          saveState();
+          renderTestView();
+          updateDashboard();
+        }
+      });
+
+      /* ===================== DASHBOARD GÜNCELLEME ===================== */
+      function updateDashboard() {
+        const lessonsCompleted = state.lessonsDone.filter(Boolean).length;
+        document.getElementById("statLessons").textContent = `${lessonsCompleted} / 5`;
+
+        const gradedKeys = Object.keys(state.classicGrades);
+        const classicTotal = gradedKeys.reduce((acc, k) => acc + Number(state.classicGrades[k]), 0);
+        document.getElementById("statClassic").textContent = `${classicTotal} / 100`;
+        document.getElementById("statClassicSub").textContent = gradedKeys.length
+          ? `${gradedKeys.length} / 10 klasik soru değerlendirildi`
+          : "Henüz puanlanan soru yok";
+
+        let testCorrect = 0, testWrong = 0;
+        TEST_QUESTIONS.forEach(q => {
+          const ans = state.testAnswers[q.id];
+          if (ans !== undefined) {
+            if (ans === q.correct) testCorrect++;
+            else testWrong++;
+          }
+        });
+        const testEmpty = 20 - testCorrect - testWrong;
+        document.getElementById("statTest").textContent = `${testCorrect} / 20`;
+        document.getElementById("statTestSub").textContent = `${testWrong} yanlış • ${testEmpty} boş`;
+
+        const lessonPct = (lessonsCompleted / 5) * 100;
+        const classicPct = classicTotal;
+        const testPct = (testCorrect / 20) * 100;
+        const overall = Math.round((lessonPct * 0.2) + (classicPct * 0.4) + (testPct * 0.4));
+
+        document.getElementById("statOverall").textContent = `%${overall}`;
+        document.getElementById("navProgressLabel").textContent = `Hazırlık: %${overall}`;
+        document.getElementById("navProgressFill").style.width = `${overall}%`;
+      }
+
+      /* ===================== BAŞLAT ===================== */
+      applyTheme();
+      renderLab();
+      renderLessonsState();
+      renderClassicList();
+      renderTestView();
+      updateDashboard();
+    })();
+  </script>
+</body>
+</html>
